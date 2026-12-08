@@ -1,3 +1,3 @@
-# 只回答訪客自己的 IP，不提供任意 IP 查詢
+# Answer only the visitor's own IP; no arbitrary IP lookup
 
-原版 echoip 支援 `?ip=` 查任意 IP，但那需要自帶 GeoIP 資料庫（授權、體積受 Worker 大小限制、要定期更新）。我們只回答 Visitor IP，位置與網路資訊全部取自 Cloudflare 在請求上附帶的資料，因此不需要任何資料庫。要加回任意 IP 查詢，就得重新引入上述資料庫的成本。
+echoip supports `?ip=` lookups for any IP, but that needs a bundled GeoIP database (licensing, size capped by the Worker bundle limit, regular updates). We answer only the Visitor IP and take all location and network data from what Cloudflare attaches to the request, so no database is needed. Adding arbitrary IP lookup back would bring those database costs back.
