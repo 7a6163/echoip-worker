@@ -1,28 +1,28 @@
 # echoip-worker
 
-在 Cloudflare Worker 上查詢自己的對外 IP，路徑與 JSON 欄位相容 [echoip](https://github.com/mpolden/echoip)。
+Look up your own public IP from a Cloudflare Worker. Paths and JSON fields are compatible with [echoip](https://github.com/mpolden/echoip).
 
 ```sh
-curl echo.2ac.io            # IP
-curl -4 echo.2ac.io         # 強制 IPv4（-6 強制 IPv6）
+curl echo.2ac.io            # your IP
+curl -4 echo.2ac.io         # force IPv4 (-6 forces IPv6)
 curl echo.2ac.io/json
 ```
 
-| 路徑 | 回傳 |
+| Path | Returns |
 |---|---|
-| `/`、`/ip` | IP |
-| `/country` | 國家英文名 |
-| `/country-iso` | ISO 國碼（Tor 為 `T1`） |
-| `/city` | 城市 |
-| `/coordinates` | `緯度,經度` |
-| `/asn` | `AS3462` 格式 |
-| `/json` | 全部欄位，缺值欄位省略 |
+| `/`, `/ip` | IP address |
+| `/country` | Country name in English |
+| `/country-iso` | ISO country code (`T1` for Tor) |
+| `/city` | City |
+| `/coordinates` | `latitude,longitude` |
+| `/asn` | ASN, e.g. `AS3462` |
+| `/json` | All fields; missing ones are omitted |
 
-純文字路徑在值不存在時回 404。位置資訊是 Cloudflare 的估算值。詞彙見 [GLOSSARY.md](GLOSSARY.md)，設計決策見 [docs/adr](docs/adr)。
+Plain-text paths return 404 when the value is unknown. Location data is Cloudflare's estimate. See [GLOSSARY.md](GLOSSARY.md) for terms and [docs/adr](docs/adr) for design decisions.
 
 ```sh
-npm test         # 單元測試
-npm run check    # 型別檢查
-npm run dev      # 本機執行
-npm run deploy   # 部署到 echo.2ac.io
+npm test         # unit tests
+npm run check    # type check
+npm run dev      # run locally
+npm run deploy   # deploy to echo.2ac.io
 ```
