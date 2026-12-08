@@ -1,6 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "echoip-worker",
+  "account_id": "bb0939ef962c26798e65a7ad35baa0ac",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-03",
   "routes": [{ "pattern": "echo.2ac.io", "custom_domain": true }]
